@@ -1,6 +1,8 @@
 # Long Backgammon v2.0 (Русские длинные нарды) — NES / Dendy Homebrew
 
-![Cover](cover.png)
+<p align="center">
+  <img src="cover.png" width="500" alt="Cover">
+</p>
 
 Authentic Russian Long Backgammon written in C (cc65 + neslib) for the Nintendo Entertainment System / Dendy (NROM-256).  
 Tested on real handheld hardware (Anbernic RG35XX / GarlicOS) and desktop emulators (OpenEmu, Mesen, FCEUX).

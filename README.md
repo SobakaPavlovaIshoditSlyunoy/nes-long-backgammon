@@ -1,53 +1,45 @@
-# 🎲 Long Backgammon (Русские длинные нарды) — NES / Dendy Homebrew
+# Long Backgammon v2.0 (Русские длинные нарды) — NES / Dendy Homebrew
 
-<p align="center">
-  <img src="cover.png" alt="Long Backgammon NES Cover" width="340">
-</p>
+![Cover](cover.png)
 
-**Long Backgammon** is an authentic homebrew implementation of **Russian Long Backgammon (Русские длинные нарды)** written in C (`cc65` + `neslib`) for the Nintendo Entertainment System / Dendy (NROM-256).
+Authentic Russian Long Backgammon written in C (cc65 + neslib) for the Nintendo Entertainment System / Dendy (NROM-256).  
+Tested on real handheld hardware (Anbernic RG35XX / GarlicOS) and desktop emulators (OpenEmu, Mesen, FCEUX).
 
-Tested on real handheld hardware (**Anbernic RG35XX / GarlicOS**) and desktop emulators (**OpenEmu, Mesen, FCEUX**).
+## Screenshots
 
----
+| Title Screen | Gameplay (Demo Mode) | Options Menu |
+| :---: | :---: | :---: |
+| ![Title Screen](screen1.png) | ![Gameplay](screen2.png) | ![Options Menu](screen3.png) |
 
-## ✨ Features / Особенности
+## What is New in v2.0
 
-- **Game Modes:** `1P vs CPU` (heuristic AI) and `2 Players` (Pass & Play on a single device).
-- **Opening Roll-Off:** Automatic dice roll-off at the start of each match to decide who goes first.
-- **Authentic Russian Long Backgammon Rules:**
-  - Counter-clockwise movement from the Head (`24 → 1`).
-  - No hitting opponent checkers.
-  - **Head Rule:** Maximum 1 checker from the head per turn (or 2 on the opening turn with `6-6`, `4-4`, or `3-3` doubles).
-  - **Prime Rule:** Prohibits building a 6-checker block in front of an opponent's checker when no opponent checkers are ahead.
-  - **One-Click Multi-Die Combos:** Move a single checker by the combined sum of 2, 3, or 4 dice in one action when intermediate points are open.
-- **Zero-Flicker VBlank HUD:** Live Pip Count & Borne-Off tracker (`W:360 OUT:00` / `B:360 OUT:00`), stacked checker counters (`6–15`), and a Pause Menu (`Start`).
-- **Tactile Wooden APU Audio:** Custom low-end triangle & short noise envelope sound effects mimicking real wood and dice.
+* Upgraded 3D Pixel Art: Textured natural wood grain, inner bevel shadows, carved 3D checkers with engraved rings, inlaid points, and a decorative title crest.
+* Physical Checker Trays & Race Gauge: Borne-off checkers stack side-view inside the center bar slots, paired with a live Race Lead Gauge.
+* 6 Visual Themes (`Options -> Theme`): Classic Oak, Dark Ebony, Royal Walnut, Caspian Sea, Soviet Retro, and Game Boy DMG.
+* 3 Background Music Tracks (`Options -> Music`): Chill Groove, Eastern Night, Casino Jazz (or Off), plus tactile wooden APU sound effects.
+* Smooth Animations: White bone dice for both players (up to 4 dice on doubles), 15-frame dice roll animation, screen shake on 5-5 and 6-6 doubles, and smooth checker sliding.
 
----
+## Game Rules & Features
 
-## 🎮 Controls / Управление
+* Game Modes: 1P vs CPU (Easy, Normal, Hard + Fast CPU speed toggle), 2 Players (Pass and Play), and Arcade Attract/Demo Mode (CPU vs CPU after 22 seconds idle).
+* Official Russian Long Backgammon Rules: Counter-clockwise movement from the Head (24 to 1), no hitting, Head rule (max 1 per turn, or 2 on opening 6-6, 4-4, 3-3), Prime rule (no 6-checker block in front of opponent), and one-click multi-die combo moves.
+* Tournament Scoring: Official Oin (+1 pt), Mars (+2 pts), and Koks (+3 pts) in 1, 3, or 5 pt matches, plus a Session Stats tracker.
 
-| Button | Action |
-| :--- | :--- |
-| **D-Pad** | Move cursor between valid checkers or destination points / Навигация по меню |
-| **A** | Roll dice / Select checker / Confirm move |
-| **B** | Cancel checker selection / Отмена выбора |
-| **Start** | Open Pause Menu (`Resume` / `Restart` / `Main Menu`) |
+## Controls
 
----
+* D-Pad: Move cursor / Navigate menus
+* A: Roll dice / Select checker / Confirm move
+* B: Cancel checker selection / Back
+* Select: Undo current turn moves
+* Start: Open Pause Menu
 
-## 📥 Download & Handheld Setup (GarlicOS / OnionOS)
+## Download & Handheld Setup (GarlicOS / OnionOS)
 
-1. Go to the **[Releases](../../releases)** page and download `Long_Backgammon_NES_v1.0.zip`.
-2. Extract `Long Backgammon.nes` and the `Imgs/` folder into your `Roms/FC/` directory on the SD card.
+1. Go to the Releases page and download Long_Backgammon_NES_v2.0.zip.
+2. Extract Long Backgammon.nes and the Imgs/ folder into your Roms/FC/ directory on the SD card.
 
----
+## Building from Source
 
-## 🛠️ Building from Source
+Requires cc65 and Python 3:
 
-Requires `cc65` and `Python 3`:
-
-```bash
-python3 make_chr.py
-./compile.sh
-```
+python3 make_chr.py && ./compile.sh
